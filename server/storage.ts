@@ -1,37 +1,47 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type Newsletter, type InsertNewsletter } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  subscribeNewsletter(data: InsertNewsletter): Promise<Newsletter>;
+  getNewsletterByEmail(email: string): Promise<Newsletter | undefined>;
+  getAllNewsletters(): Promise<Newsletter[]>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private newsletters: Map<string, Newsletter>;
 
   constructor() {
-    this.users = new Map();
+    this.newsletters = new Map();
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async subscribeNewsletter(data: InsertNewsletter): Promise<Newsletter> {
+    // Check if email already exists
+    const existing = Array.from(this.newsletters.values()).find(
+      (newsletter) => newsletter.email === data.email
+    );
+    
+    if (existing) {
+      throw new Error("Этот email уже подписан на рассылку");
+    }
+
+    const id = randomUUID();
+    const newsletter: Newsletter = {
+      id,
+      email: data.email,
+      subscribedAt: new Date(),
+    };
+    this.newsletters.set(id, newsletter);
+    return newsletter;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  async getNewsletterByEmail(email: string): Promise<Newsletter | undefined> {
+    return Array.from(this.newsletters.values()).find(
+      (newsletter) => newsletter.email === email
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getAllNewsletters(): Promise<Newsletter[]> {
+    return Array.from(this.newsletters.values());
   }
 }
 
