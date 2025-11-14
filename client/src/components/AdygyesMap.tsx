@@ -36,7 +36,7 @@ export default function AdygyesMap() {
               transition={{ delay: index * 0.1, duration: 0.3 }}
               whileHover={{ scale: 1.2 }}
               onClick={() => setSelectedPlace(place)}
-              data-testid={`marker-${place.id}`}
+              data-testid={`button-map-marker-${place.id}`}
             >
               {/* Pulse animation */}
               <motion.div

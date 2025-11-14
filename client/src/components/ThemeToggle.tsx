@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
-      className="fixed top-4 right-4 z-50 rounded-full shadow-lg"
+      className="fixed top-6 right-6 z-50 rounded-full shadow-lg"
       data-testid="button-theme-toggle"
     >
       {theme === "light" ? (

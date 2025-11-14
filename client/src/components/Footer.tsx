@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Mail, Github, Linkedin, Send } from "lucide-react";
+import { Mail, Github, Linkedin } from "lucide-react";
 import { SiTelegram } from "react-icons/si";
 
 export default function Footer() {
@@ -33,6 +32,7 @@ export default function Footer() {
                     }, 500);
                   }}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="footer-link-obrazz"
                 >
                   Obrazz
                 </button>
@@ -47,6 +47,7 @@ export default function Footer() {
                     }, 500);
                   }}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="footer-link-adygyes"
                 >
                   Adygyes
                 </button>
@@ -55,6 +56,7 @@ export default function Footer() {
                 <button
                   onClick={() => document.getElementById("join")?.scrollIntoView({ behavior: "smooth" })}
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="footer-link-join"
                 >
                   Присоединиться
                 </button>

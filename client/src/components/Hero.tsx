@@ -66,7 +66,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
               >
-                Два студенческих проекта — от идеи до MVP. Присоединяйся — сделаем что-то большое.
+                Два студенческих проекта — от идеи до MVP. Хочешь участвовать в следующем?
               </motion.p>
             </div>
 
@@ -88,12 +88,14 @@ export default function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={scrollToJoin}
+                asChild
                 className="text-base font-semibold backdrop-blur-sm"
-                data-testid="button-join-telegram"
+                data-testid="button-join-telegram-hero"
               >
-                <Rocket className="mr-2 h-5 w-5" />
-                Присоединиться
+                <a href="https://t.me/student_projects_channel" target="_blank" rel="noopener noreferrer">
+                  <Rocket className="mr-2 h-5 w-5" />
+                  Присоединиться в Telegram
+                </a>
               </Button>
             </motion.div>
 

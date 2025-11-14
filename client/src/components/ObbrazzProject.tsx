@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Shirt, Palette, Sparkles, CreditCard, ExternalLink, MessageCircle } from "lucide-react";
 import type { ProjectData } from "@shared/schema";
-import ObbrazzDemo from "./ObbrazzDemo";
 import QRCodeDisplay from "./QRCodeDisplay";
 
 interface Props {
@@ -69,20 +68,6 @@ export default function ObbrazzProject({ project }: Props) {
             </motion.div>
           );
         })}
-      </motion.div>
-
-      {/* Interactive Demo */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="text-center mb-8">
-          <h4 className="text-3xl font-bold mb-3">Интерактивное демо</h4>
-          <p className="text-muted-foreground">Попробуйте создать образ: перетаскивайте элементы на canvas</p>
-        </div>
-        <ObbrazzDemo />
       </motion.div>
 
       {/* Screenshots Gallery */}
